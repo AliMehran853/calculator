@@ -1,0 +1,767 @@
+@import "tailwindcss";
+
+/* =========================================================
+   CALCULATOR — DESIGN SYSTEM
+   Theme: Obsidian + Emerald
+   ========================================================= */
+
+
+/* =========================================================
+   LOCAL FONTS
+   ========================================================= */
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./assets/fonts/SpaceGrotesk-Regular.ttf")
+    format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./assets/fonts/SpaceGrotesk-Medium.ttf")
+    format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./assets/fonts/SpaceGrotesk-SemiBold.ttf")
+    format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./assets/fonts/SpaceGrotesk-Bold.ttf")
+    format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "DM Mono";
+  src: url("./assets/fonts/DMMono-Regular.ttf")
+    format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Mono";
+  src: url("./assets/fonts/DMMono-Medium.ttf")
+    format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Orbitron";
+  src: url("./assets/fonts/Orbitron-SemiBold.ttf")
+    format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* =========================================================
+   THEME TOKENS
+   ========================================================= */
+
+@theme {
+  /* ---------------------------------------------------------
+     Obsidian
+     --------------------------------------------------------- */
+
+  --color-obsidian-950: #050706;
+  --color-obsidian-900: #080a09;
+  --color-obsidian-850: #0b0e0d;
+  --color-obsidian-800: #0f1311;
+  --color-obsidian-700: #151a18;
+  --color-obsidian-600: #1b211e;
+
+  /* ---------------------------------------------------------
+     Emerald
+     --------------------------------------------------------- */
+
+  --color-emerald-950: #022c22;
+  --color-emerald-900: #064e3b;
+  --color-emerald-800: #065f46;
+  --color-emerald-700: #047857;
+  --color-emerald-600: #059669;
+  --color-emerald-500: #10b981;
+  --color-emerald-400: #34d399;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-200: #a7f3d0;
+
+  /* ---------------------------------------------------------
+     Text
+     --------------------------------------------------------- */
+
+  --color-white-soft: #f7faf8;
+  --color-text-primary: #edf4f0;
+  --color-text-secondary: #9aa8a1;
+  --color-text-muted: #5f6b65;
+
+  /* ---------------------------------------------------------
+     Clear / Error
+     --------------------------------------------------------- */
+
+  --color-clear-red-900: #3b1111;
+  --color-clear-red-800: #541616;
+  --color-clear-red-700: #691b1b;
+  --color-clear-red-500: #b52a2a;
+  --color-clear-red-300: #fca5a5;
+
+  /* ---------------------------------------------------------
+     Borders
+     --------------------------------------------------------- */
+
+  --color-border-subtle: rgba(255, 255, 255, 0.055);
+  --color-border-light: rgba(255, 255, 255, 0.085);
+  --color-border-emerald: rgba(16, 185, 129, 0.22);
+
+  /* ---------------------------------------------------------
+     Radius
+     --------------------------------------------------------- */
+
+  --radius-calc-sm: 0.75rem;
+  --radius-calc-md: 1rem;
+  --radius-calc-lg: 1.5rem;
+  --radius-calc-xl: 2rem;
+
+  /* ---------------------------------------------------------
+     Shadows
+     --------------------------------------------------------- */
+
+  --shadow-soft:
+    0 10px 30px rgba(0, 0, 0, 0.28);
+
+  --shadow-deep:
+    0 30px 80px rgba(0, 0, 0, 0.48);
+
+  --shadow-emerald:
+    0 0 35px rgba(16, 185, 129, 0.14);
+
+  --shadow-emerald-strong:
+    0 0 45px rgba(16, 185, 129, 0.22);
+}
+
+
+/* =========================================================
+   ROOT
+   ========================================================= */
+
+:root {
+  font-family:
+    "Space Grotesk",
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+
+  color: var(--color-text-primary);
+  background: var(--color-obsidian-950);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color-scheme: dark;
+}
+
+
+/* =========================================================
+   GLOBAL RESET
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  min-height: 100%;
+}
+
+html {
+  background: var(--color-obsidian-950);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+
+  background:
+    radial-gradient(
+      circle at 50% -10%,
+      rgba(16, 185, 129, 0.075),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 0% 100%,
+      rgba(16, 185, 129, 0.035),
+      transparent 28%
+    ),
+    var(--color-obsidian-950);
+
+  color: var(--color-text-primary);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+
+/* =========================================================
+   SELECTION
+   ========================================================= */
+
+::selection {
+  color: #ecfdf5;
+  background: rgba(16, 185, 129, 0.35);
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-obsidian-900);
+}
+
+::-webkit-scrollbar-thumb {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(52, 211, 153, 0.42),
+      rgba(5, 150, 105, 0.28)
+    );
+
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(52, 211, 153, 0.62),
+      rgba(5, 150, 105, 0.42)
+    );
+}
+
+
+/* =========================================================
+   CALCULATOR SURFACE
+   ========================================================= */
+
+.calc-surface {
+  position: relative;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.045),
+      rgba(255, 255, 255, 0.012)
+    ),
+    rgba(11, 14, 13, 0.88);
+
+  border: 1px solid var(--color-border-subtle);
+
+  box-shadow:
+    var(--shadow-deep),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+
+/* =========================================================
+   STANDARD KEY
+   ========================================================= */
+
+.calc-key {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 32% 16%,
+      rgba(255, 255, 255, 0.11),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 78% 88%,
+      rgba(16, 185, 129, 0.025),
+      transparent 38%
+    ),
+    linear-gradient(
+      145deg,
+      #1b231f 0%,
+      #141a16 46%,
+      #0b0f0d 100%
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.065);
+
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.34),
+    0 2px 0 rgba(255, 255, 255, 0.018),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.3);
+
+  color: var(--color-text-primary);
+
+  will-change: transform;
+  transform: translateZ(0);
+
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+
+/* ---------------------------------------------------------
+   Inner Reflection
+   --------------------------------------------------------- */
+
+.calc-key::before {
+  content: "";
+
+  position: absolute;
+  inset: 1px;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.045),
+      transparent 22%,
+      transparent 74%,
+      rgba(16, 185, 129, 0.025)
+    );
+
+  pointer-events: none;
+}
+
+
+/* ---------------------------------------------------------
+   Hover
+   --------------------------------------------------------- */
+
+.calc-key:hover {
+  border-color: rgba(52, 211, 153, 0.18);
+
+  box-shadow:
+    0 14px 27px rgba(0, 0, 0, 0.4),
+    0 0 22px rgba(16, 185, 129, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.075),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.26);
+}
+
+
+/* ---------------------------------------------------------
+   Active
+   --------------------------------------------------------- */
+
+.calc-key:active {
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.38),
+    inset 0 2px 5px rgba(0, 0, 0, 0.28);
+}
+
+
+/* ---------------------------------------------------------
+   Focus
+   --------------------------------------------------------- */
+
+.calc-key:focus-visible {
+  border-color: rgba(52, 211, 153, 0.38);
+
+  box-shadow:
+    0 0 0 3px rgba(16, 185, 129, 0.08),
+    0 10px 20px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+
+/* =========================================================
+   NUMBER KEYS
+   ========================================================= */
+
+.calc-key-number {
+  color: var(--color-text-primary);
+}
+
+.calc-key-number:hover {
+  color: var(--color-white-soft);
+}
+
+
+/* =========================================================
+   CLEAR KEY
+   ========================================================= */
+
+.calc-key-clear {
+  background:
+    radial-gradient(
+      circle at 30% 18%,
+      rgba(252, 165, 165, 0.12),
+      transparent 34%
+    ),
+    linear-gradient(
+      145deg,
+      #3a1515 0%,
+      #2b1010 48%,
+      #1d0b0b 100%
+    );
+
+  color: #fda4a4;
+
+  border-color: rgba(248, 113, 113, 0.15);
+
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.34),
+    0 0 18px rgba(185, 28, 28, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.28);
+}
+
+.calc-key-clear:hover {
+  border-color: rgba(252, 165, 165, 0.3);
+  color: #fecaca;
+
+  box-shadow:
+    0 14px 27px rgba(0, 0, 0, 0.4),
+    0 0 23px rgba(185, 28, 28, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+
+/* =========================================================
+   FUNCTION KEYS
+   ========================================================= */
+
+.calc-key-function {
+  background:
+    radial-gradient(
+      circle at 30% 18%,
+      rgba(255, 255, 255, 0.085),
+      transparent 34%
+    ),
+    linear-gradient(
+      145deg,
+      #222a25 0%,
+      #181f1a 48%,
+      #101511 100%
+    );
+
+  color: var(--color-text-secondary);
+}
+
+.calc-key-function:hover {
+  color: var(--color-emerald-300);
+
+  box-shadow:
+    0 14px 27px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(16, 185, 129, 0.045),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+
+/* =========================================================
+   DELETE KEY
+   ========================================================= */
+
+.calc-key-delete {
+  color: var(--color-text-secondary);
+}
+
+.calc-key-delete:hover {
+  color: var(--color-emerald-300);
+}
+
+.calc-delete-icon {
+  opacity: 0.8;
+
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.calc-key-delete:hover .calc-delete-icon {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+
+/* =========================================================
+   OPERATOR KEYS
+   ========================================================= */
+
+.calc-key-operator {
+  background:
+    radial-gradient(
+      circle at 30% 16%,
+      rgba(167, 243, 208, 0.2),
+      transparent 31%
+    ),
+    radial-gradient(
+      circle at 75% 85%,
+      rgba(0, 0, 0, 0.08),
+      transparent 40%
+    ),
+    linear-gradient(
+      145deg,
+      #087b5e 0%,
+      #056850 44%,
+      #034a39 100%
+    );
+
+  border-color: rgba(52, 211, 153, 0.19);
+
+  box-shadow:
+    0 10px 23px rgba(0, 0, 0, 0.36),
+    0 0 23px rgba(16, 185, 129, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.calc-key-operator:hover {
+  border-color: rgba(110, 231, 183, 0.35);
+
+  box-shadow:
+    0 15px 30px rgba(0, 0, 0, 0.43),
+    0 0 30px rgba(16, 185, 129, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.17);
+}
+
+
+/* =========================================================
+   EQUALS
+   ========================================================= */
+
+.calc-key-equals {
+  background:
+    radial-gradient(
+      circle at 30% 14%,
+      rgba(236, 253, 245, 0.24),
+      transparent 31%
+    ),
+    radial-gradient(
+      circle at 76% 88%,
+      rgba(2, 44, 34, 0.16),
+      transparent 42%
+    ),
+    linear-gradient(
+      145deg,
+      #13c58b 0%,
+      #079d6e 44%,
+      #047a5c 100%
+    );
+
+  color: #f0fdf4;
+
+  border-color: rgba(110, 231, 183, 0.34);
+
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.42),
+    0 0 32px rgba(16, 185, 129, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.17);
+}
+
+.calc-key-equals:hover {
+  border-color: rgba(167, 243, 208, 0.46);
+
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.46),
+    0 0 44px rgba(16, 185, 129, 0.27),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+
+/* =========================================================
+   DISPLAY
+   ========================================================= */
+
+.calculator-display {
+  position: relative;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025),
+    inset 0 -12px 30px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+
+.calculator-expression,
+.calculator-result {
+  font-family:
+    "DM Mono",
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    monospace;
+}
+
+.calculator-expression {
+  letter-spacing: 0.12em;
+}
+
+.calculator-result {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   INTRO TYPOGRAPHY
+   ========================================================= */
+
+.intro-title {
+  font-family:
+    "Orbitron",
+    "Space Grotesk",
+    ui-sans-serif,
+    sans-serif;
+
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.intro-subtitle,
+.intro-credit {
+  font-family:
+    "Space Grotesk",
+    ui-sans-serif,
+    sans-serif;
+}
+
+.intro-credit {
+  color: rgba(167, 243, 208, 0.52);
+  letter-spacing: 0.16em;
+}
+
+
+/* =========================================================
+   GLOW
+   ========================================================= */
+
+.emerald-glow {
+  box-shadow:
+    0 0 0 1px rgba(16, 185, 129, 0.03),
+    0 0 45px rgba(16, 185, 129, 0.08);
+}
+
+.emerald-text-glow {
+  text-shadow:
+    0 0 20px rgba(52, 211, 153, 0.18);
+}
+
+
+/* =========================================================
+   INTRO BACKGROUND
+   ========================================================= */
+
+.intro-background {
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(16, 185, 129, 0.075),
+      transparent 20%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(16, 185, 129, 0.045),
+      transparent 36%
+    ),
+    var(--color-obsidian-950);
+}
+
+
+/* =========================================================
+   RESPONSIVE INTRO
+   ========================================================= */
+
+@media (max-width: 640px) {
+  .intro-title {
+    letter-spacing: 0.1em;
+  }
+
+  .intro-credit {
+    letter-spacing: 0.14em;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
